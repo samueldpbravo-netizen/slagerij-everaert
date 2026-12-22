@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl-BE" class="p-start">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Slagerij Everaert, slager en traiteur in Sint-Denijs-Westrem</title>
+<meta name="description" content="Slager en traiteur in de Loofblommestraat in Sint-Denijs-Westrem. Reken uit hoeveel vlees je nodig hebt en geef je bestelling door.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17110f">
+<link rel="icon" href="img/icoon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sansita-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/basis.css">
+<link rel="stylesheet" href="css/site.css">
+<script>(function(h){h.classList.add("js");try{var n=performance.getEntriesByType("navigation")[0];if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!location.hash&&!(n&&n.type==="back_forward")&&document.referrer.indexOf(location.origin+"/")!==0){h.classList.add("laadt","metlaad");setTimeout(function(){h.classList.remove("laadt")},6500)}}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+<div class="laad" data-laad aria-hidden="true"><svg class="schaal" viewBox="0 0 300 340"><path d="M60 40h180l-22 34H82Z" fill="#d9d2c6"/><path d="M40 28h220c0 12-20 18-110 18S40 40 40 28Z" fill="#f4efe6"/><path d="M142 60h16v30h-16Z" fill="#a79d8e"/><circle cx="150" cy="200" r="120" fill="#c8392f"/><circle cx="150" cy="200" r="104" fill="#f6efe2"/><g data-streep></g><g data-naald><path d="M150 214 147 112l3-10 3 10Z" fill="#c8392f"/><circle cx="150" cy="200" r="11" fill="#17110f"/></g><text x="150" y="262" text-anchor="middle" font-family="Sansita" font-weight="700" font-size="25" fill="#17110f">Everaert</text></svg></div>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+<div class="demo" role="note">Voorstel / demo door Samuel, <b>geen officiële website</b> van Slagerij Everaert. <button type="button" aria-label="Melding sluiten">&times;</button></div>
+<header class="top"><div class="wrap rij"><a class="merk" href="#inhoud" aria-label="Slagerij Everaert, naar het begin"><span class="naamlogo">Everaert<small>slager en traiteur</small></span></a><button type="button" class="menuknop" aria-label="Menu" aria-expanded="false"><i></i><i></i></button><nav aria-label="Menu"><a href="#inhoud">Hoeveel vlees?</a><a href="#toog">Uit de toog</a><a href="#langskomen">Langskomen</a><a href="werken.html">Werken</a></nav></div></header>
+<main id="inhoud">
+<section class="tafelheld">
+  <div class="wrap">
+    <div class="vraag">
+      <h1>Met hoeveel aan tafel?</h1>
+      <div class="tellers">
+        <div class="teller"><span>Volwassenen</span><button type="button" data-t="v" data-d="-1" aria-label="Eén volwassene minder">&minus;</button><output data-v>6</output><button type="button" data-t="v" data-d="1" aria-label="Eén volwassene meer">+</button></div>
+        <div class="teller"><span>Kinderen</span><button type="button" data-t="k" data-d="-1" aria-label="Eén kind minder">&minus;</button><output data-k>2</output><button type="button" data-t="k" data-d="1" aria-label="Eén kind meer">+</button></div>
+      </div>
+      <div class="leitjes" data-wat role="group" aria-label="Wat eten jullie?"><button type="button" data-w="gourmet" aria-pressed="true">Gourmet</button><button type="button" data-w="barbecue" aria-pressed="false">Barbecue</button><button type="button" data-w="fondue" aria-pressed="false">Fondue</button><button type="button" data-w="gebraad" aria-pressed="false">Gebraad</button></div>
+    </div>
+    <div class="tafel"><svg viewBox="0 0 900 560" data-tafel role="img" aria-label="Een gedekte tafel van bovenaf, met een bord per persoon en het vlees in het midden"></svg></div>
+    <div class="weeg"><p class="venster"><b data-kilo>2,1</b> kg</p><p class="uitleg" data-uitleg></p><a class="knop" href="#bestel">Geef dit door</a></div>
+  </div>
+</section>
+
+<section class="bestel" id="bestel"><div class="wrap">
+  <form data-bestel novalidate>
+    <h2>Wanneer mag het klaarliggen?</h2>
+    <p class="som" data-som></p>
+    <div class="dagen" data-dagen></div>
+    <div class="rij"><label class="veld">Je naam<input name="naam" autocomplete="name"></label><label class="veld">Je telefoonnummer<input name="gsm" type="tel" autocomplete="tel"></label></div>
+    <label class="veld">Nog iets erbij, of iets waar we op moeten letten?<textarea name="extra" maxlength="300" placeholder="Bijvoorbeeld slaatjes voor zes, of geen varkensvlees"></textarea></label>
+    <p class="fout" data-fout role="alert"></p>
+    <p class="acties"><button class="knop" type="submit">Zet mijn bestelling klaar</button><a class="knop stil" href="tel:+3292215362">Liever bellen? 09 221 53 62</a></p>
+  </form>
+  <div class="tips" data-in><h3>Zo rekenen we</h3><dl data-regels></dl><p>Dit zijn richtlijnen, rauw gewogen. De slager past het graag aan als je grote eters hebt.</p></div>
+</div></section>
+
+<section class="toog" id="toog">
+  <img src="img/toog.jpg" width="1500" height="1118" loading="lazy" alt="De toog van Slagerij Everaert, met slaatjes, bereide gerechten en vers vlees onder warm licht">
+  <div class="wrap"><div class="leien">
+    <p class="lei" data-in>Vers vlees</p><p class="lei" data-in style="--na:.08s">Slaatjes</p><p class="lei" data-in style="--na:.16s">Bereide gerechten</p><p class="lei" data-in style="--na:.24s">Wijn en bokalen</p>
+  </div></div>
+</section>
+<section class="traiteur"><div class="wrap"><h2 data-in>Slager en traiteur, dus het mag ook al klaar zijn</h2><p data-in>Links in de toog staan de slaatjes en de gerechten die alleen nog in de oven moeten. Rechts ligt het vlees. In het rek ernaast vind je iets voor in het glas.</p></div></section>
+
+<section class="langs" id="langskomen"><div class="wrap">
+  <div><h2>Langskomen</h2><p class="nu" data-status></p><p class="adres">Loofblommestraat 17<br>9051 Sint-Denijs-Westrem</p><p class="acties"><a class="knop" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Slagerij+Everaert+Loofblommestraat+17+Sint-Denijs-Westrem">Route</a><a class="knop stil" href="tel:+3292215362">09 221 53 62</a></p></div>
+  <div><table class="uren" data-uren></table><p class="noot">De uren van donderdag kijken we nog na met de slager.</p></div>
+</div></section>
+<section class="helpen"><div class="wrap"><h2>Zaterdag nog niets te doen?</h2><p>Voor studenten die graag met mensen en met eten bezig zijn.</p><a class="knop stil" href="werken.html">Vul je kaartje in</a></div></section>
+</main>
+<footer class="voet"><div class="wrap"><p class="naamlogo groot">Everaert</p><div class="klein"><p>Everaert Tony BV<br>Loofblommestraat 17, 9051 Sint-Denijs-Westrem<br>Ondernemingsnummer BE 0819.044.541</p><p class="links"><a href="juridische-info.html">Juridische info</a><a href="privacy.html">Privacy</a></p></div></div></footer>
+<script src="js/zaak.js"></script>
+<script src="js/basis.js"></script>
+<script src="js/laad.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
