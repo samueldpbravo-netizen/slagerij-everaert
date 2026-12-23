@@ -13,33 +13,46 @@
   var R = { gourmet: ["Gourmet", 300, 150], barbecue: ["Barbecue", 350, 175], fondue: ["Fondue", 250, 125], gebraad: ["Gebraad", 250, 125] }, wat = "gourmet", v = 6, k = 2;
   $("[data-regels]").innerHTML = Object.keys(R).map(function (r) { return "<div><dt>" + R[r][0] + ", per volwassene</dt><dd>" + R[r][1] + " g</dd></div>"; }).join("") + "<div><dt>Kinderen</dt><dd>de helft</dd></div>";
 
+  /* de tafel: gerenderde stukken van bovenaf, licht van linksboven. De maten zijn eenheden van de tekening, 1 op 1 met de beelden */
+  var MAP = "img/t-", MAAT = { "steak-1": [92, 62], "steak-2": [92, 62], "worst-rauw": [92, 50], "worst-bruin": [92, 50], burger: [62, 62], kip: [86, 58], boutje: [86, 50], cote: [90, 92], stok: [132, 46], rund: [74, 56], kipblok: [74, 56], rol: [156, 92] };
+  var MIX = { gourmet: ["steak-1", "worst-rauw", "kip", "burger", "steak-2"], barbecue: ["worst-bruin", "stok", "cote", "boutje"], fondue: ["rund", "kipblok", "rund"], gebraad: ["rol"] };
+  var KLEIN = { stok: .66, cote: .6, burger: .8, rund: .78, kipblok: .78 };
+  function beeld(n, b, h) { return '<image href="' + MAP + n + '.webp" x="' + -b / 2 + '" y="' + -h / 2 + '" width="' + b + '" height="' + h + '"/>'; }
   var svg = $("[data-tafel]");
-  svg.innerHTML = '<defs><linearGradient id="hout" x2="0" y2="1"><stop offset="0" stop-color="#b57a48"/><stop offset=".5" stop-color="#a26a3b"/><stop offset="1" stop-color="#8d5a30"/></linearGradient><radialGradient id="bord"><stop offset=".55" stop-color="#fbf8f1"/><stop offset=".62" stop-color="#e4ddcf"/><stop offset=".7" stop-color="#fdfbf6"/><stop offset="1" stop-color="#efe8da"/></radialGradient><radialGradient id="vl" cx=".4" cy=".35"><stop offset="0" stop-color="#dc5a4c"/><stop offset="1" stop-color="#a92a26"/></radialGradient><filter id="sch" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#000" flood-opacity=".38"/></filter>' +
-    '<g id="m-steak"><path d="M-30 4c0-20 16-28 34-26 18 2 26 12 24 24-2 11-10 12-13 19-4 9-14 11-24 8C-24 25-30 16-30 4Z" fill="url(#vl)" stroke="#f3d9c6" stroke-width="5"/><path d="M-14 2c6-8 14-8 20-4M-8 14c6-4 12-3 16 0" stroke="#f3c9b6" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>' +
-    '<g id="m-worst"><path d="M-26 8C-12-10 12-10 26 8" stroke="#8e3a2a" stroke-width="17" stroke-linecap="round" fill="none"/><path d="M-26 7C-12-11 12-11 26 7" stroke="#c4684f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M-20 1C-9-9 6-10 16-3" stroke="#e8a48c" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>' +
-    '<g id="m-burger"><circle r="21" fill="#9e3a2e"/><circle r="17" fill="#bb4e3e"/><path d="M-12-8h24M-15 0h30M-12 8h24" stroke="#8a2f25" stroke-width="2.6" stroke-linecap="round"/></g>' +
-    '<g id="m-kip"><path d="M-28 6C-26-14-4-20 14-14c12 4 18 12 12 20C16 18-10 22-22 16c-4-2-6-6-6-10Z" fill="#efc3a4" stroke="#dda37f" stroke-width="2.5"/><path d="M-14 2C-4-6 8-6 16-2" stroke="#fae0cc" stroke-width="3" fill="none" stroke-linecap="round"/></g>' +
-    '<g id="m-stok"><path d="M-42 0h84" stroke="#d9b57c" stroke-width="3.4" stroke-linecap="round"/><g stroke="rgba(0,0,0,.18)"><rect x="-30" y="-9" width="15" height="18" rx="4" fill="#b63a30"/><rect x="-14" y="-10" width="8" height="20" rx="3" fill="#f3e6c5"/><rect x="-5" y="-9" width="15" height="18" rx="4" fill="#c24a3c"/><rect x="11" y="-10" width="8" height="20" rx="3" fill="#d8502e"/><rect x="20" y="-9" width="13" height="18" rx="4" fill="#b63a30"/></g></g>' +
-    '<g id="m-blok"><g stroke="rgba(80,10,5,.35)"><rect x="-22" y="-14" width="19" height="17" rx="4" fill="#c4473a"/><rect x="0" y="-17" width="18" height="18" rx="4" fill="#d25d4c"/><rect x="-13" y="3" width="19" height="16" rx="4" fill="#b13730"/><rect x="8" y="2" width="16" height="16" rx="4" fill="#efc3a4"/></g></g>' +
-    '<g id="m-rol"><rect x="-66" y="-35" width="132" height="70" rx="33" fill="#8b4326"/><rect x="-62" y="-32" width="124" height="54" rx="27" fill="#a9552f"/><path d="M-42-33v66M-21-35v70M0-35v70M21-35v70M42-33v66M-62 0H62" stroke="#f1e2c6" stroke-width="2.6"/><path d="M-50-16C-20-26 20-26 48-18" stroke="#d38a5c" stroke-width="5" stroke-linecap="round" fill="none"/></g></defs>' +
-    '<g data-alles style="transition:transform .7s cubic-bezier(.3,.9,.3,1)"><g data-stoelen></g><rect class="blad" data-blad y="-150" height="300" rx="26" fill="url(#hout)" filter="url(#sch)"/><g data-nerf stroke="#7b4c27" stroke-opacity=".45" stroke-width="1.6"></g><rect class="blad" data-papier y="-46" height="92" rx="4" fill="#f4ead6"/><g data-vlees></g><g data-borden></g></g>';
-  var A = $("[data-alles]"), blad = $("[data-blad]"), papier = $("[data-papier]"), G = { s: $("[data-stoelen]"), b: $("[data-borden]"), v: $("[data-vlees]") }, pot = { s: [], b: [], v: [] };
-  function stuk(soort, i, html, plek, aan) {
-    var g = pot[soort][i], nieuw = !g; if (nieuw) { g = pot[soort][i] = document.createElementNS(NS, "g"); g.setAttribute("class", "s"); g.style.transform = plek + " scale(.2)"; g.style.opacity = 0; G[soort].appendChild(g); g.getBoundingClientRect(); }
-    if (g.dataset.h !== html) { g.innerHTML = html; g.dataset.h = html; } g.style.transform = plek + (aan ? "" : " scale(.2)"); g.style.opacity = aan ? 1 : 0;
+  svg.innerHTML = '<defs><filter id="sch" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="13"/></filter><linearGradient id="kant" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".75"/><stop offset=".12" stop-color="#ffd9a8" stop-opacity=".1"/><stop offset=".85" stop-color="#1a0d05" stop-opacity=".25"/><stop offset="1" stop-color="#1a0d05" stop-opacity=".8"/></linearGradient>' +
+    '<clipPath id="kb"><rect class="blad" data-blad y="-150" height="300" rx="9"/></clipPath><clipPath id="kp"><rect class="blad" data-papier y="-45" height="90" rx="1"/></clipPath></defs>' +
+    '<g data-alles><g data-stoelen></g><rect class="blad" data-blad y="-136" height="306" rx="14" fill="#000" fill-opacity=".62" filter="url(#sch)"/><image href="' + MAP + 'blad.webp" x="-550" y="-150" width="1100" height="300" preserveAspectRatio="none" clip-path="url(#kb)"/><rect class="blad" data-blad y="-150" height="300" rx="9" fill="none" stroke="url(#kant)" stroke-width="2.4"/>' +
+    '<rect class="blad" data-papier y="-43.5" height="91" rx="2" fill="#2a1304" fill-opacity=".42"/><image href="' + MAP + 'papier.webp" x="-500" y="-46" width="1000" height="92" preserveAspectRatio="none" clip-path="url(#kp)"/><g data-borden></g><g data-vlees></g></g>';
+  var A = $("[data-alles]"), bladen = $$("[data-blad]"), papieren = $$("[data-papier]"), G = { s: $("[data-stoelen]"), b: $("[data-borden]"), v: $("[data-vlees]") }, pot = { s: {}, b: {}, v: {} };
+  function stuk(soort, i, html, plek) {
+    var g = pot[soort][i];
+    if (!g) { g = pot[soort][i] = document.createElementNS(NS, "g"); g.setAttribute("class", "s"); g.style.transform = plek + " scale(.6)"; g.style.opacity = 0; G[soort].appendChild(g); g.getBoundingClientRect(); }
+    if (g.dataset.h !== html) { g.innerHTML = html; g.dataset.h = html; }
+    g.dataset.plek = plek; g.dataset.nu = "1"; g.style.transform = plek; g.style.opacity = 1;
   }
+  function ruimop() {
+    ["s", "b", "v"].forEach(function (q) { Object.keys(pot[q]).forEach(function (i) { var g = pot[q][i]; if (g.dataset.nu !== "1") { g.style.transform = g.dataset.plek + " scale(.6)"; g.style.opacity = 0; } g.dataset.nu = ""; }); });
+  }
+  function breed(lijst, w) { lijst.forEach(function (r) { r.style.x = -w / 2 + "px"; r.style.width = w + "px"; }); }
   function dek() {
-    var n = v + k, kop = n >= 5 ? 2 : 0, rest = n - kop, boven = Math.ceil(rest / 2), onder = rest - boven, B = Math.max(2, boven) * 104 + (kop ? 150 : 50), s = Math.min(1.3, 840 / (B + 110)), P = [], i;
-    A.style.transform = "translate(450px, 280px) scale(" + s + ")"; [[blad, B], [papier, B - (kop ? 250 : 110)]].forEach(function (x) { x[0].style.x = -x[1] / 2 + "px"; x[0].style.width = x[1] + "px"; });
-    var nf = ""; for (i = -3; i <= 3; i++) nf += '<path d="M' + (-B / 2 + 14) + " " + (i * 41 + 6) + "H" + (B / 2 - 14) + '"/>'; $("[data-nerf]").innerHTML = nf;
-    for (i = 0; i < boven; i++) P.push([(i - (boven - 1) / 2) * 104, -98, 0]); for (i = 0; i < onder; i++) P.push([(i - (onder - 1) / 2) * 104, 98, 180]); if (kop) { P.push([-B / 2 + 54, 0, -90]); P.push([B / 2 - 54, 0, 90]); }
-    for (i = 0; i < Math.max(P.length, pot.b.length); i++) {
-      var p = P[i] || P[P.length - 1], aan = i < P.length, kind = i >= v, r = kind ? 27 : 35, plek = "translate(" + p[0] + "px," + p[1] + "px) rotate(" + p[2] + "deg)";
-      stuk("b", i, '<circle r="' + r + '" cy="3" fill="rgba(40,15,0,.28)"/><circle r="' + r + '" fill="url(#bord)"/>' + (kind ? '<circle r="' + (r - 3) + '" fill="none" stroke="#e0a13a" stroke-width="4"/>' : "") + '<path d="M' + -(r + 9) + "-15v32M" + (r + 8) + '-15v32" stroke="#dfe3e6" stroke-width="4" stroke-linecap="round"/>', plek, aan);
-      stuk("s", i, '<rect x="-34" y="' + (Math.abs(p[2]) === 90 ? -106 : -104) + '" width="68" height="48" rx="17" fill="#553725" stroke="#6d4831" stroke-width="3"/>', plek, aan);
+    var n = v + k, kop = n >= 5 ? 2 : 0, rest = n - kop, boven = Math.ceil(rest / 2), onder = rest - boven, B = Math.max(2, boven) * 104 + (kop ? 150 : 50), s = Math.min(1.28, 870 / (B + (kop ? 140 : 40))), P = [], i;
+    A.style.transform = "translate(450px, 280px) scale(" + s + ")"; breed(bladen, B); breed(papieren, B - (kop ? 236 : 70));
+    /* kant: 0 onder, 1 rechts, 2 boven, 3 links; elke kant heeft een eigen beeld, zo blijft het licht kloppen */
+    for (i = 0; i < boven; i++) P.push(["t" + i, (i - (boven - 1) / 2) * 104, -100, 2]);
+    for (i = 0; i < onder; i++) P.push(["o" + i, (i - (onder - 1) / 2) * 104, 100, 0]);
+    if (kop) { P.push(["l", -B / 2 + 52, 0, 3]); P.push(["r", B / 2 - 52, 0, 1]); }
+    P.forEach(function (p, i) {
+      var zij = p[3] % 2, d = p[3] < 2 ? 1 : -1;
+      stuk("b", p[0], beeld("bord-" + (i >= v ? "k" : "v") + p[3], 160, 160), "translate(" + p[1] + "px," + p[2] + "px)");
+      stuk("s", p[0], beeld("stoel-" + p[3], 160, 160), "translate(" + (zij ? d * (B / 2 + 17) : p[1]) + "px," + (zij ? 0 : d * 167) + "px)");
+    });
+    var kilo = (v * R[wat][1] + k * R[wat][2]) / 1000, mix = MIX[wat], rol = wat === "gebraad", ruim = B - (kop ? 262 : 100), aantal = rol ? Math.max(1, Math.min(Math.floor((ruim + 30) / 150), Math.round(kilo / 1.2))) : Math.max(3, Math.min(Math.floor(ruim / 30), Math.round(kilo * 4)));
+    for (i = 0; i < aantal; i++) {
+      var x = aantal === 1 ? 0 : rol ? ((i + .5) / aantal - .5) * (ruim + 20) : (i / (aantal - 1) - .5) * (ruim - 44), m = mix[i % mix.length], g = rol ? (aantal === 1 ? Math.min(.98, .72 + kilo / 9) : .8) : KLEIN[m] || .76;
+      var rand = (B - (kop ? 236 : 70)) / 2 - MAAT[m][0] * g / 2 + 4; x = Math.max(-rand, Math.min(rand, x));
+      stuk("v", i, beeld(m, MAAT[m][0], MAAT[m][1]), "translate(" + x.toFixed(1) + "px," + (rol ? 2 : i % 2 ? 21 : -21) + "px) rotate(" + (rol ? 0 : [-9, 12, 5, -16, 9][i % 5]) + "deg) scale(" + g.toFixed(3) + ")");
     }
-    var kilo = (v * R[wat][1] + k * R[wat][2]) / 1000, mix = { gourmet: ["steak", "worst", "kip", "burger"], barbecue: ["worst", "stok", "burger", "steak"], fondue: ["blok"], gebraad: ["rol"] }[wat], ruim = B - (kop ? 290 : 150), aantal = wat === "gebraad" ? Math.max(1, Math.min(4, Math.round(kilo / 1.6))) : Math.max(3, Math.min(Math.floor(ruim / 32), Math.round(kilo * 4)));
-    for (i = 0; i < Math.max(aantal, pot.v.length); i++) { var x = aantal === 1 ? 0 : (i / (aantal - 1) - .5) * (ruim - (wat === "gebraad" ? 90 : 34)); stuk("v", i, '<use href="#m-' + mix[i % mix.length] + '"/>', "translate(" + (i < aantal ? x : 0) + "px," + (wat === "gebraad" ? 0 : i % 2 ? 20 : -20) + "px) rotate(" + (wat === "gebraad" ? 0 : [-14, 22, 8, -26, 16][i % 5]) + "deg)" + (wat === "gebraad" ? " scale(" + (aantal === 1 ? .7 + Math.min(.35, kilo / 6) : .8) + ")" : " scale(.8)"), i < aantal); }
+    ruimop();
     var t = (Math.ceil(kilo * 10) / 10).toFixed(1).replace(".", ","); $("[data-kilo]").textContent = t; $("[data-v]").textContent = v; $("[data-k]").textContent = k;
     var wie = v + (v === 1 ? " volwassene" : " volwassenen") + (k ? " en " + k + (k === 1 ? " kind" : " kinderen") : "");
     $("[data-uitleg]").textContent = "Dat is ongeveer wat je nodig hebt voor " + wie + "."; $("[data-som]").innerHTML = "<b>" + R[wat][0] + "</b> voor " + wie + ", ongeveer <b>" + t + " kg</b>.";
@@ -47,6 +60,8 @@
   }
   $(".tellers").addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (!b) return; if (b.dataset.t === "v") v = Math.max(1, Math.min(16, v + +b.dataset.d)); else k = Math.max(0, Math.min(8, k + +b.dataset.d)); if (v + k < 2) v = 2 - k; dek(); });
   K.keuze($("[data-wat]"), function (w) { wat = w; dek(); }); dek();
+  /* de andere beelden alvast ophalen, zodat er niets verspringt */
+  addEventListener("load", function () { setTimeout(function () { var L = Object.keys(MAAT).concat("stoel-1", "stoel-3"); for (var q = 0; q < 4; q++) L.push("bord-k" + q, "bord-v" + q); L.forEach(function (n) { new Image().src = MAP + n + ".webp"; }); }, 400); });
 
   /* bestelling */
   var nu = K.nu(), dagen = K.komend(14, 1).filter(function (d) { var b = K.blokken(d.dag); return b === null || b.length; }).slice(0, 6), dag = null, f = $("[data-bestel]");
